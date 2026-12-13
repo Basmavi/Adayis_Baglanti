@@ -40,7 +40,23 @@ jobs:
           gradle-version: 8.7
 
       - name: APK derle
-        run: gradle -p "$PROJ" :app:assembleRelease --stacktrace --no-daemon
+        run: |
+          set -o pipefail
+          gradle -p "$PROJ" :app:assembleRelease --console=plain --no-daemon 2>&1 | tee build.log
+
+      - name: Hataları özetle
+        if: failure()
+        run: |
+          echo "===== HATALAR ====="
+          grep -E "^e: |error:|AAPT|Manifest merger|What went wrong" -A4 build.log | head -80 || true
+          grep -E "^e: " build.log | head -15 | while read -r l; do echo "::error::$l"; done
+          grep -A12 "What went wrong" build.log | head -30 | while read -r l; do echo "::error::$l"; done
+          {
+            echo '### Derleme hataları'
+            echo '```'
+            grep -E "^e: |What went wrong" -A4 build.log | head -60
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: APK adını düzenle
         run: |
