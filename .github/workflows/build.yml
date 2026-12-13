@@ -13,6 +13,21 @@ jobs:
       - name: Kodu al
         uses: actions/checkout@v4
 
+      - name: Projeyi bul (gerekirse zip'i aç)
+        run: |
+          if [ -f settings.gradle.kts ]; then
+            P="."
+          else
+            Z=$(ls *.zip 2>/dev/null | head -1)
+            if [ -z "$Z" ]; then echo "Depoda ne proje dosyaları ne de .zip var"; exit 1; fi
+            mkdir -p proj
+            unzip -q -o "$Z" -d proj
+            P=$(dirname "$(find proj -name settings.gradle.kts | head -1)")
+          fi
+          echo "Proje klasörü: $P"
+          ls "$P"
+          echo "PROJ=$P" >> "$GITHUB_ENV"
+
       - name: JDK 17 kur
         uses: actions/setup-java@v4
         with:
@@ -24,13 +39,13 @@ jobs:
         with:
           gradle-version: 8.7
 
-      - name: APK derle (release, debug anahtarıyla imzalı)
-        run: gradle :app:assembleRelease --stacktrace --no-daemon
+      - name: APK derle
+        run: gradle -p "$PROJ" :app:assembleRelease --stacktrace --no-daemon
 
       - name: APK adını düzenle
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/release/*.apk out/AdayisBaglanti.apk
+          cp "$PROJ"/app/build/outputs/apk/release/*.apk out/AdayisBaglanti.apk
           ls -lh out
 
       - name: APK'yı yükle
