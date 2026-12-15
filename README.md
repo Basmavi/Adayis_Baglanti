@@ -11,20 +11,21 @@ Created by **İsmail ADAYIŞ**.
 ## Table of contents
 
 1. [Highlights](#highlights)
-2. [How it works for you](#how-it-works-for-you)
-3. [What you can send](#what-you-can-send)
-4. [Receiving files](#receiving-files)
-5. [Your contact card](#your-contact-card)
-6. [Settings](#settings)
-7. [Languages](#languages)
-8. [Updates](#updates)
-9. [Privacy and security](#privacy-and-security)
-10. [Requirements](#requirements)
-11. [Permissions explained](#permissions-explained)
-12. [Troubleshooting](#troubleshooting)
-13. [FAQ](#faq)
-14. [Open source](#open-source)
-15. [Credits](#credits)
+2. [First launch](#first-launch)
+3. [How it works for you](#how-it-works-for-you)
+4. [What you can send](#what-you-can-send)
+5. [Receiving files](#receiving-files)
+6. [Your contact card](#your-contact-card)
+7. [Settings](#settings)
+8. [Languages](#languages)
+9. [Updates](#updates)
+10. [Privacy and security](#privacy-and-security)
+11. [Requirements](#requirements)
+12. [Permissions explained](#permissions-explained)
+13. [Troubleshooting](#troubleshooting)
+14. [FAQ](#faq)
+15. [Open source](#open-source)
+16. [Credits](#credits)
 
 ---
 
@@ -42,7 +43,23 @@ Created by **İsmail ADAYIŞ**.
 - **Your own contact card.** Share your details with one tap, or send any contact from your phone.
 - **41 languages.** Including right-to-left languages.
 - **Themes.** Light, dark, AMOLED black, accent colors and dynamic colors.
-- **In-app updates.** The app checks for new versions every morning.
+- **Welcome tour.** A friendly 5-step introduction the first time you open the app, in your own language.
+- **Smooth start.** A short logo animation every time the app opens.
+- **In-app updates.** The app checks for new versions every time you open it and every morning, and tells you what is new.
+
+---
+
+## First launch
+
+The first time you open Adayış Bağlantı, a short welcome tour guides you through five steps. A progress bar at the top shows where you are (1 – 2 – 3 – 4 – 5), and you can tap a finished step to go back to it.
+
+1. **Welcome.** A friendly hello and your choice of language.
+2. **About the app.** How sharing works in a few lines.
+3. **App settings.** NFC tap, nearby devices list, Receiver mode, device name and theme.
+4. **About you.** Your name, phone and email for your contact card. All optional.
+5. **Finish.** The app asks for the permissions it needs, and you are ready to go.
+
+The tour appears only once. Everything in it can be changed later in the Settings and Info tabs. Every time the app opens you also see a short logo animation.
 
 ---
 
@@ -153,8 +170,9 @@ Translations are made with care but are not all reviewed by native speakers. If 
 
 ## Updates
 
-- The app checks for a new version **every morning** (around 08:00) when the phone is online.
-- If there is one, it is downloaded and you get a notification: **tap it to install**.
+- The app checks for a new version **every time you open it** and also **every morning** (around 08:00) when the phone is online.
+- If there is one, you see what is new. Each release has its own notes on the Releases page, in English and Turkish.
+- The new version is downloaded and you get a notification: **tap it to install**.
 - You can also check by hand under **Settings → Update**.
 - Android always asks you to confirm an installation. The first time, it may ask you to allow installing from this app.
 
