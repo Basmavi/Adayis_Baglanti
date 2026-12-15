@@ -74,11 +74,25 @@ jobs:
           path: out/AdayisBaglanti.apk
           if-no-files-found: error
 
+      - name: Sürüm notlarını hazırla
+        run: |
+          {
+            if [ -f "$PROJ/RELEASE_NOTES.md" ]; then
+              cat "$PROJ/RELEASE_NOTES.md"
+            else
+              echo "Adayış Bağlantı"
+            fi
+            echo
+            echo "---"
+            echo "Build #${{ github.run_number }} · ${GITHUB_SHA::7}"
+          } > release-body.md
+          cat release-body.md
+
       - name: Sürüm olarak yayınla (uygulama içi güncelleme için)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ github.run_number }}
           name: Sürüm ${{ github.run_number }}
-          body: "Adayış Bağlantı derleme #${{ github.run_number }}"
+          body_path: release-body.md
           files: out/AdayisBaglanti.apk
           make_latest: true
